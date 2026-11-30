@@ -83,10 +83,11 @@ export function mount(el) {
     el.innerHTML = `<section class="vision-page">
       <header class="page-head vp-head"><div><h2>Vision board</h2>
         <p>Pictures, notes and stickers of the life you want. When a dream comes true, stamp it.</p></div>
-        ${all.length ? `<div class="vp-stats"><b>${all.length}</b><span>${all.length === 1 ? 'dream' : 'dreams'}</span><b>${done}</b><span>came true</span></div>` : ''}
+        <div class="vp-side">${all.length ? `<div class="vp-stats"><b>${all.length}</b><span>${all.length === 1 ? 'dream' : 'dreams'}</span><b>${done}</b><span>came true</span></div>` : ''}
+          <p class="vp-wall">${onWall ? 'On the wall in your room ✦ <a href="#room">See it</a>' : '<button class="link-btn" data-wall>Hang it on my room wall</button>'}</p></div>
       </header>
 
-      <div class="vp-tabs" role="tablist" aria-label="Your boards">
+      <div class="vp-bar"><div class="vp-tabs" role="tablist" aria-label="Your boards">
         ${data.boards.map((x, i) => `<button role="tab" class="vp-tab" aria-selected="${x === b}" data-board="${i}">${esc(x.name)}</button>`).join('')}
         <button class="vp-tab vp-new" data-new-board aria-label="New board">＋ New board</button>
       </div>
@@ -98,16 +99,15 @@ export function mount(el) {
         <button class="vp-tool" data-pop="stickers" aria-expanded="${pop === 'stickers'}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><span>Stickers</span></button>
         <button class="vp-tool" data-pop="paper" aria-expanded="${pop === 'paper'}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Paper</span></button>
         ${pop ? `<div class="popover vp-pop" role="dialog" aria-label="${pop === 'stickers' ? 'Stickers' : 'Board'}">${popHTML()}</div>` : ''}
-      </div>
+      </div></div>
 
-      <div class="vp-frame">
+      <div class="vp-stage"><div class="vp-frame">
         <div class="vp-paper paper-${b.paper}" style="--paper:${(PAPERS[b.paper] || PAPERS.cream)[1]}" data-sheet>
           ${b.items.map(itemHTML).join('')}
           ${b.items.length ? '' : '<p class="vp-empty">Add pictures, notes and stickers<br>of the life you want ✦</p>'}
         </div>
-      </div>
+      </div></div>
 
-      <p class="vp-wall">${onWall ? 'This board hangs on the wall in your room ✦ <a href="#room">See it</a>' : '<button class="link-btn" data-wall>Hang my vision board on the wall in my room</button>'}</p>
     </section>`
     // the words go in as plain text, so nothing typed can break the page
     for (const it of b.items) {

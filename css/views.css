@@ -1737,3 +1737,22 @@ body.focusing { overflow: hidden; }
 }
 .nav-long { font-style: normal; }
 @media (max-width: 860px) { .nav-long { display: none; } }
+
+/* the whole board fits on the screen on a computer, no scrolling */
+.vp-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.vp-side .vp-wall { margin: 0; font-size: 13px; }
+.vp-bar { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 14px 0 12px; }
+.vp-bar .vp-tabs, .vp-bar .vp-tools { margin: 0; }
+@media (min-width: 861px) {
+  .vision-page { height: 100dvh; display: flex; flex-direction: column; padding: 22px 32px 18px; max-width: none; }
+  .vp-head h2 { font-size: 34px; }
+  .vp-head p { font-size: 14px; }
+  .vp-tool { height: 38px; padding: 0 14px; }
+  .vp-tab { height: 34px; }
+  .vp-stage { flex: 1; min-height: 0; display: grid; place-items: center; container-type: size; }
+  .vp-frame { --fp: 20px; padding: var(--fp); width: min(100cqw, calc((100cqh - 2 * var(--fp)) * 4 / 3 + 2 * var(--fp))); }
+  .vp-frame::before, .vp-frame::after { top: calc(var(--fp) / 2 - 4px); }
+  .vp-frame::before { left: calc(var(--fp) / 2 - 4px); }
+  .vp-frame::after { right: calc(var(--fp) / 2 - 4px); }
+}
+@media (max-width: 860px) { .vp-side { display: none; } .vp-bar { flex-direction: column; align-items: stretch; } }
