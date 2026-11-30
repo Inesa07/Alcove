@@ -1681,12 +1681,12 @@ body.focusing { overflow: hidden; }
 .vp-frame::before { left: calc(clamp(12px, 2.4vw, 26px) / 2 - 4px); }
 .vp-frame::after { right: calc(clamp(12px, 2.4vw, 26px) / 2 - 4px); }
 /* the paper in it */
-.vp-paper { position: relative; aspect-ratio: 4 / 3; overflow: hidden; container-type: inline-size; background: var(--paper); border-radius: 3px; touch-action: none;
+.vp-paper { position: relative; aspect-ratio: 16 / 9; overflow: hidden; container-type: inline-size; background: var(--paper); border-radius: 3px; touch-action: none;
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08), inset 0 6px 14px -6px rgba(60, 40, 20, .35), 0 1px 0 rgba(255, 255, 255, .3); }
 .vp-paper::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .5; background: radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, .6), transparent 60%), radial-gradient(ellipse at 80% 90%, rgba(150, 110, 60, .12), transparent 60%); }
-.vp-paper.paper-dots { background: radial-gradient(#d6ccbd 1.2px, transparent 1.6px) 0 0 / 2.6cqw 2.6cqw, var(--paper); }
+.vp-paper.paper-dots { background: radial-gradient(#d6ccbd 1.2px, transparent 1.6px) 0 0 / 2cqw 2cqw, var(--paper); }
 .vp-paper.paper-kraft { background: repeating-linear-gradient(0deg, rgba(120, 80, 40, .04) 0 1px, transparent 1px 4px), var(--paper); }
-.vp-empty { position: absolute; inset: 0; display: grid; place-content: center; margin: 0; text-align: center; font-family: var(--hand); font-size: 4.4cqw; line-height: 1.25; color: rgba(90, 70, 50, .45); pointer-events: none; }
+.vp-empty { position: absolute; inset: 0; display: grid; place-content: center; margin: 0; text-align: center; font-family: var(--hand); font-size: 3.4cqw; line-height: 1.25; color: rgba(90, 70, 50, .45); pointer-events: none; }
 
 /* things on the paper */
 .vpl-item { position: absolute; transform: rotate(var(--rot, 0deg)); transform-origin: center; cursor: grab; user-select: none; -webkit-user-select: none; }
@@ -1697,17 +1697,17 @@ body.focusing { overflow: hidden; }
 .vpl-photo img { width: 100%; height: auto; object-fit: cover; display: block; pointer-events: none; }
 .vpl-note { position: relative; background: var(--c, #FBE7A6); padding: 14% 9% 10%; min-height: 3em; box-shadow: 0 10px 16px -8px rgba(60, 40, 20, .5); }
 .vpl-note::after { content: ''; position: absolute; right: 0; bottom: 0; width: 14%; aspect-ratio: 1; background: linear-gradient(135deg, rgba(0, 0, 0, .1) 50%, transparent 50%); }
-.vpl-note .vb-pin { top: 3%; width: 2cqw; height: 2cqw; margin-left: -1cqw; cursor: grab; }
-.vpl-item .text { font-family: var(--hand); font-size: 2.9cqw; line-height: 1.15; color: #3b3352; outline: none; white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1.2em; cursor: inherit; }
+.vpl-note .vb-pin { top: 3%; width: 1.5cqw; height: 1.5cqw; margin-left: -.75cqw; cursor: grab; }
+.vpl-item .text { font-family: var(--hand); font-size: 2.2cqw; line-height: 1.15; color: #3b3352; outline: none; white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1.2em; cursor: inherit; }
 .vpl-item .text[contenteditable="true"] { cursor: text; user-select: text; -webkit-user-select: text; }
 .vpl-note .text:empty::before, .item-text .text:empty::before { content: 'Write a dream…'; color: rgba(59, 51, 82, .4); }
-.item-text .text { font-size: 4.2cqw; padding: .05em .25em; }
-.item-text .text.font-cut { display: inline-block; font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-size: 3.4cqw; background: #fff; color: #1f1b2b; padding: .15em .45em; box-shadow: 0 3px 6px -2px rgba(60, 40, 20, .35); text-transform: lowercase; letter-spacing: .01em; }
-.item-text .text.font-serif { font-family: 'Pinyon Script', 'Fraunces', serif; font-size: 5cqw; color: #4a3b2a; }
+.item-text .text { font-size: 3.2cqw; padding: .05em .25em; }
+.item-text .text.font-cut { display: inline-block; font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-size: 2.6cqw; background: #fff; color: #1f1b2b; padding: .15em .45em; box-shadow: 0 3px 6px -2px rgba(60, 40, 20, .35); text-transform: lowercase; letter-spacing: .01em; }
+.item-text .text.font-serif { font-family: 'Pinyon Script', 'Fraunces', serif; font-size: 3.8cqw; color: #4a3b2a; }
 .vpl-item.selected .text { box-shadow: 0 0 0 1.5px rgba(142, 116, 196, .6); border-radius: 4px; }
 .vpl-item.item-sticker svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 2px 3px rgba(60, 40, 60, .25)); pointer-events: none; }
 .vpl-item.item-sticker .my-sticker { display: block; width: 100%; height: auto; pointer-events: none; filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 2px 3px rgba(60, 40, 60, .25)); }
-.vpl-item .vb-stamp { font-size: 1.25cqw; top: auto; bottom: 4%; left: auto; right: -4%; transform: rotate(-12deg); padding: .15em .5em; border-width: 2px; animation: vstamp .4s cubic-bezier(.2, 1.4, .4, 1) both; }
+.vpl-item .vb-stamp { font-size: .95cqw; top: auto; bottom: 4%; left: auto; right: -4%; transform: rotate(-12deg); padding: .15em .5em; border-width: 2px; animation: vstamp .4s cubic-bezier(.2, 1.4, .4, 1) both; }
 @keyframes vstamp { from { transform: rotate(-12deg) scale(2); opacity: 0 } }
 .vpl-item.done > :first-child { filter: saturate(.85); }
 
@@ -1750,7 +1750,7 @@ body.focusing { overflow: hidden; }
   .vp-tool { height: 38px; padding: 0 14px; }
   .vp-tab { height: 34px; }
   .vp-stage { flex: 1; min-height: 0; display: grid; place-items: center; container-type: size; }
-  .vp-frame { --fp: 20px; padding: var(--fp); width: min(100cqw, calc((100cqh - 2 * var(--fp)) * 4 / 3 + 2 * var(--fp))); }
+  .vp-frame { --fp: 20px; padding: var(--fp); width: min(100cqw, calc((100cqh - 2 * var(--fp)) * 16 / 9 + 2 * var(--fp))); }
   .vp-frame::before, .vp-frame::after { top: calc(var(--fp) / 2 - 4px); }
   .vp-frame::before { left: calc(var(--fp) / 2 - 4px); }
   .vp-frame::after { right: calc(var(--fp) / 2 - 4px); }

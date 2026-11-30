@@ -20,10 +20,10 @@ const tilt = () => Math.round((Math.random() * 8 - 4) * 10) / 10
 // the old list of cards becomes a board with the cards laid out in rows
 function fromOld(list) {
   const items = (list || []).map((o, i) => {
-    const x = 6 + (i % 4) * 23, y = 6 + Math.floor(i / 4) * 30
+    const x = 5 + (i % 6) * 15.5, y = 6 + Math.floor(i / 6) * 42
     return o.type === 'photo'
-      ? { id: o.id, type: 'photo', src: o.src, x, y, w: 19, rot: o.rot || 0, done: o.done, ratio: 1 }
-      : { id: o.id, type: 'note', text: o.text, color: o.color || NOTE_COLORS[0], x, y, w: 18, rot: o.rot || 0, done: o.done }
+      ? { id: o.id, type: 'photo', src: o.src, x, y, w: 13, rot: o.rot || 0, done: o.done, ratio: 1 }
+      : { id: o.id, type: 'note', text: o.text, color: o.color || NOTE_COLORS[0], x, y, w: 13, rot: o.rot || 0, done: o.done }
   })
   return { boards: [{ id: uid(), name: 'My dreams', paper: 'cream', items }], cur: 0 }
 }
@@ -127,8 +127,8 @@ export function mount(el) {
 
   /* ---------- adding ---------- */
 
-  // how tall a thing is, in % of the paper's height (the paper is 4:3)
-  const tall = (it) => it.w * (4 / 3) * (it.type === 'photo' ? (it.ratio || 1) * 0.9 + 0.2 : it.type === 'note' ? 0.75 : it.type === 'text' ? 0.3 : 1)
+  // how tall a thing is, in % of the paper's height (the paper is 16:9)
+  const tall = (it) => it.w * (16 / 9) * (it.type === 'photo' ? (it.ratio || 1) * 0.9 + 0.2 : it.type === 'note' ? 0.75 : it.type === 'text' ? 0.3 : 1)
   // the freest place on the paper, so new things do not land on top of others
   function spot(it) {
     const h = tall(it), others = board().items
@@ -164,7 +164,7 @@ export function mount(el) {
     for (const f of files) {
       try {
         const { src, ratio } = await db.shrinkImage(f, 900)
-        add({ type: 'photo', src, ratio: ratio || 1, w: 24 })
+        add({ type: 'photo', src, ratio: ratio || 1, w: 18 })
         i++
       } catch (err) { toast(err.message) }
     }
@@ -185,15 +185,15 @@ export function mount(el) {
     }
     const ad = t.closest('[data-add]')
     if (ad) {
-      if (ad.dataset.add === 'note') return add({ type: 'note', text: '', color: NOTE_COLORS[board().items.filter((i) => i.type === 'note').length % 5], w: 19 })
-      return add({ type: 'text', text: '', font: 'hand', w: 30, rot: 0 })
+      if (ad.dataset.add === 'note') return add({ type: 'note', text: '', color: NOTE_COLORS[board().items.filter((i) => i.type === 'note').length % 5], w: 14 })
+      return add({ type: 'text', text: '', font: 'hand', w: 24, rot: 0 })
     }
     const pp = t.closest('[data-pop]')
     if (pp) { pop = pop === pp.dataset.pop ? null : pp.dataset.pop; return render() }
     const st = t.closest('[data-sticker]')
-    if (st) return add({ type: 'sticker', sticker: st.dataset.sticker, w: 11 })
+    if (st) return add({ type: 'sticker', sticker: st.dataset.sticker, w: 8 })
     const ms = t.closest('[data-my-sticker]')
-    if (ms) { const m = mine.find((x) => x.id === ms.dataset.mySticker); if (m) add({ type: 'sticker', src: m.src, w: 14 }); return }
+    if (ms) { const m = mine.find((x) => x.id === ms.dataset.mySticker); if (m) add({ type: 'sticker', src: m.src, w: 10 }); return }
     const pa = t.closest('[data-paper]')
     if (pa) { board().paper = pa.dataset.paper; save(); return render() }
     if (t.closest('[data-del-board]')) {
