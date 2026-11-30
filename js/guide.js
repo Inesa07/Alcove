@@ -28,6 +28,7 @@ const TIPS = [
   { id: 'amb', at: '[data-amb]', text: 'Real weather outside your window, and quiet sounds: rain, a fireplace, the sea.' },
   { id: 'focus', at: '[data-focus]', text: 'Need to concentrate? Sit down at your desk with a timer, warm tea and your pet sleeping next to you.' },
   { id: 'rooms', at: '[data-gallery]', text: 'Want a different room? Move to a cabin, an observatory, a seaside studio or a pastel room.' },
+  { id: 'vision', at: '#nav a[href="#vision"]', text: 'Your vision board: a wooden board where you pin pictures, notes and stickers of the life you want.' },
   { id: 'friends', at: '#nav a[href="#friends"]', text: 'Visit a friend’s room, and leave notes, postcards and little gifts. They never see your diary.' },
   { id: 'year', at: '#nav a[href="#year"]', text: 'A small story of your year: days you wrote, books, moods and plans.' },
 ]

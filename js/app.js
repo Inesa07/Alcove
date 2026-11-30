@@ -12,11 +12,12 @@ import * as adminView from './views/admin.js'
 import * as friendsView from './views/friends.js'
 import * as yearView from './views/year.js'
 import * as habitsView from './views/habits.js'
+import * as visionView from './views/vision.js'
 import { habits, toggleDay } from './habits.js'
 import { trackView } from './analytics.js'
 import { initSearch } from './search.js'
 
-const VIEWS = { room: roomView, diary: diaryView, books: booksView, notes: notesView, calendar: calendarView, friends: friendsView, year: yearView, habits: habitsView, admin: adminView }
+const VIEWS = { room: roomView, diary: diaryView, books: booksView, notes: notesView, calendar: calendarView, friends: friendsView, year: yearView, habits: habitsView, vision: visionView, admin: adminView }
 const GREETING = { morning: 'Good morning', day: 'Good afternoon', evening: 'Good evening', night: 'Good night' }
 
 let current = null

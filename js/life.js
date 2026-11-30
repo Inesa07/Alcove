@@ -396,56 +396,8 @@ function chime() {
 
 /* ================= the vision board ================= */
 
-const VKEY = 'vision'
-export async function openVision() {
-  let items = (await db.get(VKEY)) || []
-  const d = dialog('vision-dialog')
-  const save = () => db.set(VKEY, items)
-  const card = (it) => it.type === 'photo'
-    ? `<figure class="vb-item vb-photo ${it.done ? 'done' : ''}" style="--r:${it.rot}deg"><img src="${it.src}" alt="">${it.text ? `<figcaption>${esc(it.text)}</figcaption>` : ''}<span class="vb-pin" aria-hidden="true"></span>${tools(it)}</figure>`
-    : `<div class="vb-item vb-goal ${it.done ? 'done' : ''}" style="--r:${it.rot}deg;--c:${it.color}"><p>${esc(it.text)}</p><span class="vb-pin" aria-hidden="true"></span>${tools(it)}</div>`
-  const tools = (it) => `<span class="vb-tools"><button data-vb-done="${it.id}" aria-pressed="${!!it.done}" title="${it.done ? 'Not yet' : 'It came true!'}">${it.done ? '✓ Came true' : '✓'}</button><button data-vb-del="${it.id}" aria-label="Remove">×</button></span>${it.done ? '<span class="vb-stamp" aria-hidden="true">Came true</span>' : ''}`
-  const COLORS = ['#FBE7A6', '#F7CFD9', '#CFE4F5', '#D8EBD9', '#E6DCF5']
-  const draw = () => {
-    const done = items.filter((i) => i.done).length
-    d.innerHTML = `<div class="vb-wrap">
-      <header class="vb-head"><div><h3>My vision board</h3><p>${items.length ? `${items.length} dreams · ${done} came true` : 'Pin pictures of places, things and the life you want, and goals you dream about. When one comes true, mark it.'}</p></div><button class="icon-btn" data-close aria-label="Close">×</button></header>
-      <div class="vb-board">${items.map(card).join('') || '<p class="vb-empty">Your board is empty. Add a first picture or a goal ✦</p>'}</div>
-      <form class="vb-add"><input class="field" name="goal" maxlength="80" placeholder="A goal or a dream: “See the northern lights”"><button class="primary small">Pin it</button>
-        <label class="ghost small vb-photo-btn">Add a picture<input type="file" accept="image/*" class="sr-only" data-vb-photo></label></form>
-    </div>`
-  }
-  const tilt = () => Math.round((Math.random() * 6 - 3) * 10) / 10
-  d.addEventListener('submit', (e) => {
-    e.preventDefault()
-    const t = e.target.goal.value.trim()
-    if (!t) return
-    items = [...items, { id: uid(), type: 'goal', text: t, color: COLORS[items.length % COLORS.length], rot: tilt(), at: Date.now() }]
-    save(); draw(); $('[name=goal]', d)?.focus()
-  })
-  d.addEventListener('change', async (e) => {
-    if (!e.target.matches('[data-vb-photo]')) return
-    const f = e.target.files[0]
-    if (!f) return
-    try {
-      const { src } = await db.shrinkImage(f, 700)
-      items = [...items, { id: uid(), type: 'photo', src, text: '', rot: tilt(), at: Date.now() }]
-      save(); draw()
-    } catch (err) { toast(err.message) }
-  })
-  d.addEventListener('click', (e) => {
-    const dn = e.target.closest('[data-vb-done]')
-    if (dn) {
-      items = items.map((i) => (i.id === dn.dataset.vbDone ? { ...i, done: !i.done, doneOn: i.done ? null : todayISO() } : i))
-      save(); draw()
-      if (items.find((i) => i.id === dn.dataset.vbDone).done) { toast('It came true! ✦'); track('vision_done') }
-    }
-    const del = e.target.closest('[data-vb-del]')
-    if (del) { items = items.filter((i) => i.id !== del.dataset.vbDel); save(); draw() }
-  })
-  draw()
-  d.showModal()
-}
+// the board has its own page now: the picture on the wall opens it
+export function openVision() { location.hash = '#vision' }
 
 /* ================= a picture for stories ================= */
 

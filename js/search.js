@@ -27,6 +27,15 @@ function pageText(p) {
   return words.join(' · ').replace(/\s+/g, ' ').trim()
 }
 
+let vis = null
+async function visionItems() {
+  if (vis) return vis
+  const d = await db.get('vboards')
+  vis = []
+  if (d?.boards) for (const b of d.boards) for (const i of b.items) if (i.text) vis.push({ id: i.id, text: i.text, done: i.done, board: `Vision board · ${b.name}` })
+  return vis
+}
+
 let pages = null // read once per search window
 async function diaryPages() {
   if (pages) return pages
@@ -60,21 +69,23 @@ async function find(raw) {
     for (const qt of b.quotes || []) if (norm(qt.text).includes(q)) out.push({ kind: 'book', id: b.id, title: `Quote · ${b.title}`, meta: qt.page ? `page ${qt.page}` : '', text: snippet(qt.text, q) })
     if (b.review && norm(b.review).includes(q)) out.push({ kind: 'book', id: b.id, title: `Your review · ${b.title}`, meta: '', text: snippet(b.review, q) })
   }
+  const vb = await visionItems()
+  for (const v of vb) if (norm(v.text).includes(q)) out.push({ kind: 'vision', id: v.id, title: v.board, meta: v.done ? 'Came true ✓' : '', text: snippet(v.text, q) })
   for (const e of s.events) if (norm(e.title).includes(q)) out.push({ kind: 'event', id: e.id, date: e.date, title: 'Plan', meta: `${fmt(e.date)}${e.time ? ' · ' + e.time : ''}`, text: snippet(e.title, q) })
   return out
 }
 
-const ICON = { page: '✎', note: '▤', book: '❒', event: '◷' }
-const GROUP = { page: 'Diary', note: 'Notes', book: 'Books', event: 'Calendar' }
+const ICON = { page: '✎', note: '▤', book: '❒', vision: '✦', event: '◷' }
+const GROUP = { page: 'Diary', note: 'Notes', book: 'Books', vision: 'Vision board', event: 'Calendar' }
 
 export function openSearch() {
   if (document.querySelector('.find-dialog')) return
-  pages = null
+  pages = null; vis = null
   const d = document.createElement('dialog')
   d.className = 'find-dialog'
   d.innerHTML = `<div class="sd-box">
     <div class="sd-field"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
-      <input type="search" placeholder="Search your diary, notes, books and plans" aria-label="Search" autocomplete="off"><kbd>Esc</kbd></div>
+      <input type="search" placeholder="Search your diary, notes, books, dreams and plans" aria-label="Search" autocomplete="off"><kbd>Esc</kbd></div>
     <div class="sd-results" role="listbox" aria-label="Results"><p class="sd-empty">Type a word you remember: a place, a name, a feeling…</p></div></div>`
   document.body.appendChild(d)
   const input = d.querySelector('input'), list = d.querySelector('.sd-results')
@@ -110,6 +121,7 @@ export function openSearch() {
     if (r.kind === 'note') location.hash = '#notes'
     if (r.kind === 'book') location.hash = '#books'
     if (r.kind === 'event') location.hash = '#calendar'
+    if (r.kind === 'vision') location.hash = '#vision'
     // already on that page: open it again so it shows the result
     window.dispatchEvent(new CustomEvent('planner:find'))
   }
