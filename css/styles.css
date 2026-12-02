@@ -250,6 +250,7 @@ html.locked .app { visibility: hidden; }
 .ad-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin-bottom: 22px; }
 .ad-cards div { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border-radius: 18px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1); }
 .ad-cards b { font-family: var(--serif); font-weight: 400; font-size: 30px; }
+.ad-mini { grid-template-columns: 1fr 1fr; margin-bottom: 12px; } .ad-mini div { padding: 10px 12px; } .ad-mini b { font-size: 22px; }
 .ad-cards span, .admin .muted { font-size: 13px; color: var(--lilac-text); }
 .ad-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
 .ad-grid section { padding: 18px; border-radius: 18px; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .08); }

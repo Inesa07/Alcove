@@ -47,6 +47,14 @@ export function mount(el) {
       const rooms = [...Object.keys(THEMES)].map((t) => [THEMES[t].name, [...lastRoom.values()].filter((x) => roomTheme(x) === t).length])
       const newPerDay = Array.from({ length: 14 }, (_, i) => { const d = addD(today, i - 13); return [d.slice(5), [...users.values()].filter((u) => u.first === d).length] })
       const funnel = [['Started', usersWith((e) => e.name === 'onboarding_step' && e.props?.step === 1)], ['Chose a name', usersWith((e) => e.name === 'onboarding_step' && e.props?.step === 2)], ['Chose a room', usersWith((e) => e.name === 'onboarding_step' && e.props?.step === 3)], ['Finished', usersWith((e) => e.name === 'onboarding_done')]]
+      // the new step-by-step start: how fast new people do their first thing
+      const median = (xs) => { if (!xs.length) return null; const a = [...xs].sort((x, y) => x - y); return a[Math.floor(a.length / 2)] }
+      const firstSec = median(data.filter((e) => e.name === 'first_action').map((e) => e.props?.seconds).filter((x) => x >= 0))
+      const allMin = median(data.filter((e) => e.name === 'first_steps_done').map((e) => e.props?.minutes).filter((x) => x >= 0))
+      const fmtSec = (s) => (s == null ? '—' : s < 120 ? `${s} s` : `${Math.round(s / 60)} min`)
+      const firstSteps = [['First thing done', usersWith((e) => e.name === 'first_action')], ['All first steps done', usersWith((e) => e.name === 'first_steps_done')], ['Hid the list', usersWith((e) => e.name === 'first_steps_hidden')]]
+      const n = (name) => data.filter((e) => e.name === name).length
+      const more = [['Habits ticked', n('habit_done')], ['Habits added', n('habit_added')], ['Dreams pinned', n('vision_added')], ['Dreams came true', n('vision_done')], ['Searches', n('search')], ['Search results opened', n('search_open')]]
       body.innerHTML = `
         <div class="ad-cards">
           <div><b>${users.size}</b><span>people (last 90 days)</span></div>
@@ -62,6 +70,10 @@ export function mount(el) {
           <section><h3>Rooms people live in</h3>${bars(rooms, lastRoom.size)}</section>
           <section><h3>Things people add</h3>${bars(count('added', 'kind'))}</section>
           <section><h3>Welcome steps</h3>${bars(funnel)}</section>
+          <section><h3>First steps</h3><div class="ad-cards ad-mini"><div><b>${fmtSec(firstSec)}</b><span>to the first thing (median)</span></div><div><b>${allMin == null ? '—' : allMin + ' min'}</b><span>to all first steps</span></div></div>${bars(firstSteps)}</section>
+          <section><h3>First thing people do</h3>${bars(count('first_action', 'item'))}</section>
+          <section><h3>Tips people saw</h3>${bars(count('tip_seen', 'id'))}</section>
+          <section><h3>Habits, dreams and search</h3>${bars(more)}</section>
           <section><h3>Diary days written</h3><p class="ad-big">${data.filter((e) => e.name === 'diary_day').length}</p></section>
         </div>`
     } catch (err) {
