@@ -83,7 +83,7 @@ export const RUGS = {
 }
 
 export const STYLES = {
-  art: Object.fromEntries(Object.entries({ mountains: 'Mountains', sea: 'Sunset sea', flowers: 'Flowers in a vase', shapes: 'Soft shapes', moon: 'Moon and stars', cat: 'Cat portrait', plants: 'Pressed leaves', vision: 'My vision board' })),
+  art: Object.fromEntries(Object.entries({ mountains: 'Mountains', sea: 'Sunset sea', flowers: 'Flowers in a vase', shapes: 'Soft shapes', moon: 'Moon and stars', cat: 'Cat portrait', plants: 'Pressed leaves', vision: 'My vision board', quote: 'Quote of the day' })),
   shelfStyle: { tall: 'Open bookcase', medium: 'Closed bookcase', wide: 'Wide bookcase', low: 'Low shelf' },
   deskStyle: { drawers: 'Desk with drawers', simple: 'Light table', trestle: 'Trestle desk' },
   bedStyle: { classic: 'Double bed', single: 'Single bed', bunk: 'Bunk bed', canopy: 'Canopy bed', cozy: 'Extra cozy bed' },
@@ -141,8 +141,8 @@ export const DEFAULT_ROOM = {
 
 // some rooms call a piece by another name (the seaside "chair" is a hanging egg chair)
 const STYLE_NAMES = {
-  seaside: { chairStyle: { classic: 'Hanging egg chair', swivel: 'Rattan armchair', stool: 'Bean bag' }, art: { sea: 'No picture', vision: 'My vision board' } },
-  pastel: { art: { flowers: 'No picture', vision: 'My vision board' }, chairStyle: { classic: 'Cushioned chair', swivel: 'Soft swivel chair', stool: 'Round stool' }, lampStyle: { table: 'Cloud lamp', mushroom: 'Mushroom lamp', globe: 'Glowing globe' } },
+  seaside: { chairStyle: { classic: 'Hanging egg chair', swivel: 'Rattan armchair', stool: 'Bean bag' }, art: { sea: 'No picture', vision: 'My vision board', quote: 'Quote of the day' } },
+  pastel: { art: { flowers: 'No picture', vision: 'My vision board', quote: 'Quote of the day' }, chairStyle: { classic: 'Cushioned chair', swivel: 'Soft swivel chair', stool: 'Round stool' }, lampStyle: { table: 'Cloud lamp', mushroom: 'Mushroom lamp', globe: 'Glowing globe' } },
 }
 export const stylesFor = (theme, key) => STYLE_NAMES[theme]?.[key] || STYLES[key]
 
@@ -700,7 +700,7 @@ function lifeExtras(S) {
   at()
   if (cfg.vision) {
     const [u0, u1, z0, z1] = cfg.vision
-    if (S.room.art === 'vision') { S.G('art'); art(S.d, 'vision', 'left', u0, u1, z0, z1, '#D9C2A0'); S.E() }
+    if (S.room.art === 'vision' || S.room.art === 'quote') { S.G('art'); art(S.d, S.room.art, 'left', u0, u1, z0, z1, S.room.art === 'quote' ? '#C9A27A' : '#D9C2A0'); S.E() }
     S.spots.art = bounds([[0, u0 - 0.2, z0 - 0.2], [0, u1 + 0.2, z0 - 0.2], [0, u1 + 0.2, z1 + 0.2], [0, u0 - 0.2, z1 + 0.2]], 1)
   }
   if (S.snow) snowman(S, ...cfg.snow)
@@ -1015,7 +1015,7 @@ function art(d, kind, side, u0, u1, z0, z1, frame = '#FFFFFF') {
   }
   d.poly(quad(side, Math.min(u0, u1) - 0.2, Math.max(u0, u1) + 0.2, z0 - 0.2, z1 + 0.2, 0.02), shade(frame, -0.08))
   d.poly(quad(side, Math.min(u0, u1) - 0.12, Math.max(u0, u1) + 0.12, z0 - 0.12, z1 + 0.12, 0.025), frame)
-  const bgs = { mountains: '#F3D9CB', sea: '#F7D3C4', flowers: '#F6EFE4', shapes: '#F2E6D8', moon: '#2C3566', cat: '#F4C7CF', plants: '#EEF0E3', vision: '#E9D7BE' }
+  const bgs = { mountains: '#F3D9CB', sea: '#F7D3C4', flowers: '#F6EFE4', shapes: '#F2E6D8', moon: '#2C3566', cat: '#F4C7CF', plants: '#EEF0E3', vision: '#E9D7BE', quote: '#FBF5E9' }
   poly([[0, 0], [1, 0], [1, 1], [0, 1]], bgs[kind] || bgs.mountains, 0)
   if (kind === 'sea') {
     poly([[0, 0], [1, 0], [1, 0.45], [0, 0.45]], '#7FA9C9')
@@ -1045,6 +1045,14 @@ function art(d, kind, side, u0, u1, z0, z1, frame = '#FFFFFF') {
       else { ;[0.32, 0.22, 0.14].forEach((z, j) => poly([[a + 0.06, b + z], [c - 0.06 - j * 0.05, b + z], [c - 0.06 - j * 0.05, b + z + 0.03], [a + 0.06, b + z + 0.03]], '#B59A6A', 7)) }
     })
     circle(0.27, 0.7, 0.12, '#F6C46B', 8); circle(0.72, 0.28, 0.08, '#E98AA0', 9)
+  } else if (kind === 'quote') {
+    // a little framed quote: a big quotation mark, lines of words and a tiny heart
+    const ink = '#7A6550'
+    circle(0.2, 0.84, 0.07, ink, 2); poly([[0.16, 0.84], [0.24, 0.84], [0.17, 0.72]], ink, 3)
+    circle(0.32, 0.84, 0.07, ink, 2); poly([[0.28, 0.84], [0.36, 0.84], [0.29, 0.72]], ink, 3)
+    ;[[0.12, 0.88, 0.64], [0.12, 0.8, 0.52], [0.12, 0.74, 0.42], [0.2, 0.8, 0.3]].forEach(([a, b, z]) => poly([[a, z], [b, z], [b, z + 0.035], [a, z + 0.035]], '#9C8670', 4))
+    poly([[0.5, 0.16], [0.86, 0.16], [0.86, 0.19], [0.5, 0.19]], '#C9B49A', 4)
+    circle(0.3, 0.17, 0.05, '#E98AA0', 5)
   } else if (kind === 'cat') {
     poly([[0.3, 0.08], [0.7, 0.08], [0.66, 0.55], [0.34, 0.55]], '#3B3646')
     circle(0.5, 0.62, 0.32, '#3B3646', 3)

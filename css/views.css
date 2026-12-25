@@ -1756,3 +1756,21 @@ body.focusing { overflow: hidden; }
   .vp-frame::after { right: calc(var(--fp) / 2 - 4px); }
 }
 @media (max-width: 860px) { .vp-side { display: none; } .vp-bar { flex-direction: column; align-items: stretch; } }
+
+/* ================= quote of the day ================= */
+.quote-dialog { width: min(460px, calc(100vw - 32px)); padding: 0; background: transparent; border: none; box-shadow: none; overflow: visible; }
+.qd-card { position: relative; padding: 34px 34px 26px; border-radius: 6px; text-align: center; color: #3b3352;
+  background: radial-gradient(ellipse at 30% 10%, rgba(255, 255, 255, .7), transparent 60%), #FBF5E9;
+  box-shadow: 0 0 0 10px #C9A27A, 0 0 0 12px #A57E58, 0 30px 50px -20px rgba(0, 0, 0, .6); margin: 12px; }
+.qd-label { margin: 0 0 4px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #a08a70; }
+.qd-mark { display: block; height: 44px; font-family: var(--serif); font-size: 84px; line-height: 1; color: #d8b98f; }
+.qd-text { margin: 6px 0 10px; font-family: var(--serif); font-size: clamp(21px, 4.6vw, 26px); line-height: 1.32; font-style: italic; }
+.qd-who { min-height: 1.2em; margin: 0 0 20px; font-size: 14px; color: #8a7560; }
+.qd-actions { display: flex; justify-content: center; gap: 8px; }
+.qd-src { justify-content: center; margin-top: 16px; }
+.qd-src .chip:disabled { opacity: .45; cursor: default; }
+.qd-note { margin: 10px 0 0; font-size: 12.5px; color: #a08a70; }
+.qd-close { position: absolute; top: 8px; right: 10px; width: 32px; height: 32px; border: none; border-radius: 50%; background: none; font-size: 22px; color: #a08a70; cursor: pointer; }
+.qd-close:hover { background: rgba(0, 0, 0, .05); }
+.qd-card .qd-text { animation: qdin .45s ease both; }
+@keyframes qdin { from { opacity: 0; transform: translateY(6px); } }

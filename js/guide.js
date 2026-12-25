@@ -24,6 +24,7 @@ const TIPS = [
   { id: 'pet', at: '#room [data-pet]', text: 'Tap your pet to say hi. It grows up with you, from a tiny kitten or puppy.' },
   { id: 'notes', at: '#room a[href="#notes"]', text: 'Your board: quick notes on coloured paper. Friends can pin notes here too.' },
   { id: 'calendar', at: '#room a[href="#calendar"]', text: 'Plans for the day, week or month. Add a time and you get a reminder.' },
+  { id: 'quote', at: '#room [data-quote]', text: 'Tap the picture on the wall for a quote of the day. You can also hang a quote there in Decorate.' },
   { id: 'player', at: '#room [data-player]', text: 'Paste a song or playlist link here, and your own music plays while you write.' },
   { id: 'amb', at: '[data-amb]', text: 'Real weather outside your window, and quiet sounds: rain, a fireplace, the sea.' },
   { id: 'focus', at: '[data-focus]', text: 'Need to concentrate? Sit down at your desk with a timer, warm tea and your pet sleeping next to you.' },

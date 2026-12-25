@@ -10,6 +10,7 @@ import { plantGrowth } from '../habits.js'
 import { guideCard, guideClick, guideTip, guideDecorated, newVisit } from '../guide.js'
 import { weatherOn, turnOnWeather, turnOffWeather, currentWeather } from '../weather.js'
 import { SOUNDS, play, stop, playing, getVolume, setVolume } from '../sounds.js'
+import { openQuote } from '../quotes.js'
 import { musicPlaying, openMusic, letterState, tapLetters, letterReminder, onThisDay, snowNow, noticeSnow, petAgeDays, petAgeText, moodWeek, openFocus, openVision, roomStory } from '../life.js'
 
 // Normal mode: objects open pages.
@@ -170,7 +171,10 @@ export function mount(el) {
       overlay += btn(spots.player, 'data-player', musicPlaying() ? 'Your music: change or stop it' : 'Record player: play your own music', 'player-spot')
       const L = letterState()
       overlay += btn(spots.letter, 'data-letter', L.ready ? 'A letter from your past self is ready' : 'Letters to future you', L.ready ? 'letter-spot ready' : 'letter-spot')
-      if (room().art === 'vision') overlay += btn(spots.art, 'data-vision', 'Open your vision board', 'vision-spot')
+      const art = room().art, th = roomTheme(room().theme)
+      if (art === 'vision') overlay += btn(spots.art, 'data-vision', 'Open your vision board', 'vision-spot')
+      // any other picture on the wall gives you a quote of the day (the small rooms only when one hangs there)
+      else if (art === 'quote' || (th !== 'seaside' && th !== 'pastel')) overlay += btn(spots.art, 'data-quote', 'Quote of the day', 'quote-spot')
       overlay += btn(spots.plant, 'data-habits', 'Your plant: your habits', 'plant-spot')
     }
     if (!decorating && spots.pet) {
@@ -417,6 +421,7 @@ export function mount(el) {
     if (t.closest('[data-player]') || t.closest('[data-music]')) { toggleAmb(false); return openMusic() }
     if (t.closest('[data-letter]')) return tapLetters()
     if (t.closest('[data-vision]')) return openVision()
+    if (t.closest('[data-quote]')) return openQuote()
     if (t.closest('[data-habits]')) { location.hash = '#habits'; return }
     if (t.closest('[data-focus]')) return openFocus()
     if (t.closest('[data-story]')) return roomStory(roomOpts())
